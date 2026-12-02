@@ -7,6 +7,7 @@ from launch.substitutions import PathJoinSubstitution
 
 def generate_launch_description():
     param_file = LaunchConfiguration('param_file')
+    use_sim_time = LaunchConfiguration('use_sim_time')
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -18,12 +19,17 @@ def generate_launch_description():
             ]),
             description='Full path to the parameter file to load'
         ),
+        DeclareLaunchArgument(
+            'use_sim_time',
+            default_value='true',
+            description='Use simulation clock if true'
+        ),
 
         Node(
             package='local_planner_student',
             executable='local_planner',
             name='local_planner',                 
             output='screen',
-            parameters=[param_file]
+            parameters=[param_file, {'use_sim_time': use_sim_time}]
         ),
     ])
